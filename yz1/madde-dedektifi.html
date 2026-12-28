@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>4. Sınıf Fen Bilimleri - Maddenin Hâlleri Dedektifi</title>
+    
+    <style>
+        /* ==========================================================================
+           EĞİTSEL TASARIM STİLLERİ: Akıllı Tahta & Dokunmatik Uyumlu Büyük Boyutlar
+           Harici font veya CSS kütüphanesi kullanılmamıştır.
+           ========================================================================== */
+        :root {
+            --bg-color: #f0f7ff;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --solid-color: #d97706;
+            --solid-bg: #fef3c7;
+            --solid-border: #f59e0b;
+            --liquid-color: #0284c7;
+            --liquid-bg: #e0f2fe;
+            --liquid-border: #38bdf8;
+            --gas-color: #7c3aed;
+            --gas-bg: #f3e8ff;
+            --gas-border: #c084fc;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --card-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Comic Sans MS", cursive, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding: 12px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .header-title-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-icon {
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 14px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtext {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            font-weight: 500;
+        }
+
+        .stats-panel {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .instruction-bar {
+            background-color: #ffffff;
+            border-left: 6px solid var(--primary);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .method-hint {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .dropzones-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 860px) {
+            .dropzones-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .zone {
+            background: white;
+            border-radius: 20px;
+            border: 3.5px dashed #cbd5e1;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: var(--card-shadow);
+        }
+
+        .zone-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid rgba(0,0,0,0.06);
+        }
+
+        .zone-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .zone-solid {
+            border-color: var(--solid-border);
+            background-color: #fffdf5;
+        }
+        .zone-solid .zone-title { color: var(--solid-color); }
+
+        .zone-liquid {
+            border-color: var(--liquid-border);
+            background-color: #f7fcff;
+        }
+        .zone-liquid .zone-title { color: var(--liquid-color); }
+
+        .zone-gas {
+            border-color: var(--gas-border);
+            background-color: #faf7ff;
+        }
+        .zone-gas .zone-title { color: var(--gas-color); }
+
+        .zone-feature {
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 8px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.04);
+        }
+
+        .zone.drag-over,
+        .zone.touch-target-active {
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+        .zone-solid.drag-over, .zone-solid.touch-target-active {
+            background-color: var(--solid-bg);
+            border-style: solid;
+        }
+        .zone-liquid.drag-over, .zone-liquid.touch-target-active {
+            background-color: var(--liquid-bg);
+            border-style: solid;
+        }
+        .zone-gas.drag-over, .zone-gas.touch-target-active {
+            background-color: var(--gas-bg);
+            border-style: solid;
+        }
+
+        .zone-items-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-content: flex-start;
+            flex-grow: 1;
+            min-height: 120px;
+            padding: 6px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.7);
+        }
+
+        .pool-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid #e2e8f0;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .pool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .pool-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pool-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            min-height: 80px;
+            align-items: center;
+            padding: 6px;
+        }
+
+        .draggable-item {
+            cursor: grab;
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: none; /* Akıllı tahta kaymasını engellemek için */
+        }
+
+        .draggable-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .draggable-item:active {
+            cursor: grabbing;
+        }
+
+        .draggable-item .emoji {
+            font-size: 1.7rem;
+            line-height: 1;
+        }
+
+        .draggable-item.item-selected {
+            background-color: #fef08a !important;
+            border-color: #ca8a04 !important;
+            box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.45) !important;
+            transform: scale(1.08) translateY(-4px);
+            animation: pulseSelect 1.2s infinite;
+        }
+
+        @keyframes pulseSelect {
+            0%, 100% { transform: scale(1.08); }
+            50% { transform: scale(1.12); }
+        }
+
+        .draggable-item.placed {
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-width: 2px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: auto;
+            padding: 10px 0;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 800;
+            padding: 14px 28px;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.15s ease-in-out;
+            min-width: 170px;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+        }
+        .btn-check:hover { background: #15803d; }
+
+        .btn-hint {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+        .btn-hint:hover { background: #d97706; }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #64748b, #475569);
+            color: white;
+        }
+        .btn-reset:hover { background: #334155; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 28px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .modal-text {
+            font-size: 1.15rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title-box" style="gap: 16px;"><button type="button" class="btn btn-check" id="btn-check" aria-label="Cevapları Kontrol Et">
+            <span>✅ Cevapları Kontrol Et</span>
+        </button>
+        <button type="button" class="btn btn-hint" id="btn-hint" aria-label="Eğitsel İpucu Al">
+            <span>💡 İpucu Al</span>
+        </button>
+        <button type="button" class="btn btn-reset" id="btn-reset" aria-label="Etkinliği Baştan Başlat">
+            <span>🔄 Baştan Başla</span>
+        </button></div>
+
+        <div class="stats-panel">
+            <div class="stat-item" title="Kalan Madde Sayısı">
+                <span>📦 Kalan:</span>
+                <span id="remaining-count">12</span>
+            </div>
+            <div class="stat-item" title="Doğru Sınıflandırma">
+                <span>⭐ Başarı:</span>
+                <span id="score-count">0</span> / 12
+            </div>
+        </div>
+    </header>
+
+    <div class="instruction-bar">
+        <div>
+            <span>💡 <strong>Nasıl Oynanır?</strong> Maddeleri parmağınızla tutup ait olduğu bölüme sürükleyin.</span>
+        </div>
+        <div class="method-hint">
+            👆 <em>İpucu: Nesneye bir kez dokunup ardından hedefe dokunarak da yerleştirebilirsiniz!</em>
+        </div>
+    </div>
+
+    <main class="dropzones-container">
+        <!-- 1. KATI BÖLÜMÜ -->
+        <section class="zone zone-solid" data-accept="solid" id="zone-solid">
+            <div class="zone-header">
+                <span class="zone-title">🪨 KATI MADDELER</span>
+                <span style="font-size: 1.5rem;">🧱</span>
+            </div>
+            <div class="zone-feature">📌 Belirli bir şekli ve belirli bir hacmi vardır. Akıcı değildir.</div>
+            <div class="zone-items-grid" id="container-solid"></div>
+        </section>
+
+        <!-- 2. SIVI BÖLÜMÜ -->
+        <section class="zone zone-liquid" data-accept="liquid" id="zone-liquid">
+            <div class="zone-header">
+                <span class="zone-title">💧 SIVI MADDELER</span>
+                <span style="font-size: 1.5rem;">🥛</span>
+            </div>
+            <div class="zone-feature">📌 Belirli hacmi vardır fakat konulduğu kabın şeklini alır, akıcıdır.</div>
+            <div class="zone-items-grid" id="container-liquid"></div>
+        </section>
+
+        <!-- 3. GAZ BÖLÜMÜ -->
+        <section class="zone zone-gas" data-accept="gas" id="zone-gas">
+            <div class="zone-header">
+                <span class="zone-title">🎈 GAZ MADDELER</span>
+                <span style="font-size: 1.5rem;">💨</span>
+            </div>
+            <div class="zone-feature">📌 Belirli şekli ve hacmi yoktur. Bulunduğu ortama hızla yayılır.</div>
+            <div class="zone-items-grid" id="container-gas"></div>
+        </section>
+    </main>
+
+    <section class="pool-section" id="pool-section">
+        <div class="pool-header">
+            <div class="pool-title">
+                <span>🎒 İncelenecek Maddeler Havuzu</span>
+            </div>
+            <span style="font-size: 0.9rem; color: #64748b; font-weight: 600;">Sınıflandırmak için bir madde seçin</span>
+        </div>
+        <div class="pool-items" id="items-pool">
+            <!-- JavaScript ile otomatik yüklenecek nesneler -->
+        </div>
+    </section>
+
+    
+
+    <div class="modal-overlay" id="feedback-modal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <h2 class="modal-title" id="modal-title">Harika İş Çıkardınız!</h2>
+            <p class="modal-text" id="modal-desc">Bütün maddeleri doğru fiziksel hâllerine ayırdınız. Gerçek bir bilim insanı gibi çalıştınız!</p>
+            <button type="button" class="btn btn-check" id="modal-close-btn" style="width: 100%;">
+                <span>Tamam / Devam Et</span>
+            </button>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <script>
+        /**
+         * EĞİTSEL SENARYO VERİ SETİ:
+         * 4. Sınıf müfredatına birebir uygun 12 örnek madde.
+         * Her nesnenin adı, emoji görseli, ait olduğu fiziksel hâl ve öğretmen ipucu tanımlanmıştır.
+         */
+        const ITEMS_DATA = [
+            { id: "item-1", name: "Elma", type: "solid", emoji: "🍎", hint: "Elmayı masaya koyduğumuzda şekli değişmez, belirli bir şekli vardır." },
+            { id: "item-2", name: "Zeytinyağı", type: "liquid", emoji: "🫒", hint: "Şişeden tavaya dökülünce akar ve tavanın şeklini alır." },
+            { id: "item-3", name: "Uçan Balon Gazı (Helyum)", type: "gas", emoji: "🎈", hint: "Balonun içini tamamen doldurur ve patlarsa odaya yayılır." },
+            { id: "item-4", name: "Demir Çivi", type: "solid", emoji: "🔩", hint: "Serttir, bardağa koysan da şekli aynı kalır." },
+            { id: "item-5", name: "Portakal Suyu", type: "liquid", emoji: "🍊", hint: "Sürahiden bardağa aktarılabilen akışkan bir maddedir." },
+            { id: "item-6", name: "Çaydanlıktaki Su Buharı", type: "gas", emoji: "💨", hint: "Kaynayan sudan çıkıp havaya karışarak kaybolur gibi dağılır." },
+            { id: "item-7", name: "Tahta Cetvel", type: "solid", emoji: "📏", hint: "Dışarıdan bir kuvvet uygulanmadıkça biçimi sabit kalır." },
+            { id: "item-8", name: "Süt", type: "liquid", emoji: "🥛", hint: "Bardağa döküldüğünde bardağın, kaseye dökülünce kasenin şeklini alır." },
+            { id: "item-9", name: "Ocak Tüpü Gazı", type: "gas", emoji: "🔥", hint: "Tüpün içine sıkıştırılmıştır, kapağı açılınca odaya hızla yayılır." },
+            { id: "item-10", name: "Buz Parçası", type: "solid", emoji: "🧊", hint: "Suyun donmuş hâlidir; erimediği sürece belirli bir şekli vardır." },
+            { id: "item-11", name: "Yağmur Suyu", type: "liquid", emoji: "🌧️", hint: "Gökyüzünden damlalar hâlinde akar, yollardaki çukurları doldurur." },
+            { id: "item-12", name: "Hava (Soluduğumuz)", type: "gas", emoji: "🌬️", hint: "Gözle göremeyiz ama ciğerlerimizi ve etrafımızdaki tüm boşlukları doldurur." }
+        ];
+
+        /**
+         * Akıllı tahtalarda internet bağlantısı ve ses dosyası aramadan
+         * anında çalışan tarayıcı içi ses sentezleyicisi (Web Audio API)
+         */
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+
+                if (type === 'select') {
+                    // Tıklama / seçme sesi
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'drop') {
+                    // Yerleştirme tıkırtısı
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.1);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'success') {
+                    // Tebrik akoru
+                    const freqs = [523.25, 659.25, 783.99, 1046.50]; // C E G C
+                    freqs.forEach((freq, i) => {
+                        const noteOsc = ctx.createOscillator();
+                        const noteGain = ctx.createGain();
+                        noteOsc.connect(noteGain);
+                        noteGain.connect(ctx.destination);
+                        noteOsc.type = 'sine';
+                        noteOsc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        noteGain.gain.setValueAtTime(0.15, now + i * 0.08);
+                        noteGain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.4);
+                        noteOsc.start(now + i * 0.08);
+                        noteOsc.stop(now + i * 0.08 + 0.45);
+                    });
+                } else if (type === 'warning') {
+                    // Düzeltme uyarısı
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(180, now + 0.1);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (err) {
+                console.warn("Ses sentezleyici başlatılamadı:", err);
+            }
+        }
+
+        let activeSelectedItem = null; // Dokunmatik seçim için aktif nesne
+        let userPlacements = {};       // itemId -> zoneType ("solid", "liquid", "gas", or null)
+
+        const poolContainer = document.getElementById("items-pool");
+        const remainingEl = document.getElementById("remaining-count");
+        const scoreEl = document.getElementById("score-count");
+        const feedbackModal = document.getElementById("feedback-modal");
+        const modalIcon = document.getElementById("modal-icon");
+        const modalTitle = document.getElementById("modal-title");
+        const modalDesc = document.getElementById("modal-desc");
+        const modalCloseBtn = document.getElementById("modal-close-btn");
+
+        const zones = {
+            solid: document.getElementById("zone-solid"),
+            liquid: document.getElementById("zone-liquid"),
+            gas: document.getElementById("zone-gas")
+        };
+
+        const containers = {
+            solid: document.getElementById("container-solid"),
+            liquid: document.getElementById("container-liquid"),
+            gas: document.getElementById("container-gas"),
+            pool: poolContainer
+        };
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initApp() {
+            poolContainer.innerHTML = "";
+            containers.solid.innerHTML = "";
+            containers.liquid.innerHTML = "";
+            containers.gas.innerHTML = "";
+            userPlacements = {};
+            activeSelectedItem = null;
+            clearZoneHighlights();
+
+            const randomizedItems = shuffleArray(ITEMS_DATA);
+
+            randomizedItems.forEach(item => {
+                userPlacements[item.id] = null;
+
+                const el = document.createElement("div");
+                el.className = "draggable-item";
+                el.id = item.id;
+                el.draggable = true;
+                el.setAttribute("data-id", item.id);
+                el.setAttribute("data-type", item.type);
+                el.setAttribute("role", "button");
+                el.setAttribute("tabindex", "0");
+                el.title = `Tıklayarak ya da sürükleyerek yerleştirin: ${item.name}`;
+
+                el.innerHTML = `
+                    <span class="emoji">${item.emoji}</span>
+                    <span class="item-name">${item.name}</span>
+                `;
+
+                // Klasik HTML5 Drag Eventleri
+                el.addEventListener("dragstart", handleDragStart);
+                el.addEventListener("dragend", handleDragEnd);
+
+                // Akıllı Tahta & Dokunmatik Tıkla-Seç Eventi
+                el.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    handleItemClick(item.id, el);
+                });
+
+                poolContainer.appendChild(el);
+            });
+
+            updateCounters();
+        }
+
+        function handleItemClick(itemId, element) {
+            playSound('select');
+
+            // Eğer zaten seçiliyse seçimi kaldır
+            if (activeSelectedItem === itemId) {
+                deselectCurrentItem();
+                return;
+            }
+
+            // Önceki seçiliyi temizle ve yeniyi seç
+            deselectCurrentItem();
+            activeSelectedItem = itemId;
+            element.classList.add("item-selected");
+
+            // Akıllı tahtada hedef bölümlere dikkat çekici çerçeve ekle
+            Object.values(zones).forEach(zone => {
+                zone.classList.add("touch-target-active");
+            });
+        }
+
+        function deselectCurrentItem() {
+            if (activeSelectedItem) {
+                const currentEl = document.getElementById(activeSelectedItem);
+                if (currentEl) {
+                    currentEl.classList.remove("item-selected");
+                }
+            }
+            activeSelectedItem = null;
+            clearZoneHighlights();
+        }
+
+        function clearZoneHighlights() {
+            Object.values(zones).forEach(zone => {
+                zone.classList.remove("touch-target-active");
+                zone.classList.remove("drag-over");
+            });
+        }
+
+        let draggedItemId = null;
+
+        function handleDragStart(e) {
+            draggedItemId = this.dataset.id;
+            this.style.opacity = "0.5";
+            e.dataTransfer.setData("text/plain", this.dataset.id);
+            e.dataTransfer.effectAllowed = "move";
+            playSound('select');
+        }
+
+        function handleDragEnd() {
+            this.style.opacity = "1";
+            draggedItemId = null;
+            clearZoneHighlights();
+        }
+
+        // Zone hedeflerine drag & drop dinleyicilerini bağlama
+        Object.entries(zones).forEach(([zoneKey, zoneElement]) => {
+            zoneElement.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "move";
+                zoneElement.classList.add("drag-over");
+            });
+
+            zoneElement.addEventListener("dragleave", () => {
+                zoneElement.classList.remove("drag-over");
+            });
+
+            zoneElement.addEventListener("drop", (e) => {
+                e.preventDefault();
+                zoneElement.classList.remove("drag-over");
+                const itemId = e.dataTransfer.getData("text/plain") || draggedItemId;
+                if (itemId) {
+                    placeItemInZone(itemId, zoneKey);
+                }
+            });
+
+            // Akıllı Tahtada "Önce Nesneye Tıkla -> Sonra Kutuya Dokun" Desteği
+            zoneElement.addEventListener("click", () => {
+                if (activeSelectedItem) {
+                    placeItemInZone(activeSelectedItem, zoneKey);
+                    deselectCurrentItem();
+                }
+            });
+        });
+
+        // Havuz alanına geri bırakma desteği
+        poolContainer.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+        });
+
+        poolContainer.addEventListener("drop", (e) => {
+            e.preventDefault();
+            const itemId = e.dataTransfer.getData("text/plain") || draggedItemId;
+            if (itemId) {
+                placeItemInZone(itemId, "pool");
+            }
+        });
+
+        poolContainer.addEventListener("click", () => {
+            if (activeSelectedItem) {
+                placeItemInZone(activeSelectedItem, "pool");
+                deselectCurrentItem();
+            }
+        });
+
+        // Boş bir yere basıldığında seçimi iptal etme
+        document.body.addEventListener("click", (e) => {
+            if (!e.target.closest('.draggable-item') && !e.target.closest('.zone')) {
+                deselectCurrentItem();
+            }
+        });
+
+        function placeItemInZone(itemId, zoneType) {
+            const itemElement = document.getElementById(itemId);
+            if (!itemElement) return;
+
+            if (zoneType === "pool") {
+                userPlacements[itemId] = null;
+                itemElement.classList.remove("placed");
+                poolContainer.appendChild(itemElement);
+            } else {
+                userPlacements[itemId] = zoneType;
+                itemElement.classList.add("placed");
+                containers[zoneType].appendChild(itemElement);
+            }
+
+            // Doğruluk çerçevelerini sıfırla (öğrenci yeni deneme yapabilsin)
+            itemElement.style.borderColor = "";
+            itemElement.style.backgroundColor = "";
+
+            playSound('drop');
+            updateCounters();
+        }
+
+        function updateCounters() {
+            let placedCount = 0;
+            let correctCount = 0;
+
+            ITEMS_DATA.forEach(item => {
+                const placement = userPlacements[item.id];
+                if (placement) {
+                    placedCount++;
+                    if (placement === item.type) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            const remaining = ITEMS_DATA.length - placedCount;
+            remainingEl.textContent = remaining;
+            scoreEl.textContent = correctCount;
+        }
+
+        document.getElementById("btn-check").addEventListener("click", () => {
+            let placedCount = 0;
+            let correctCount = 0;
+            let errors = [];
+
+            ITEMS_DATA.forEach(item => {
+                const placedZone = userPlacements[item.id];
+                const itemEl = document.getElementById(item.id);
+
+                if (placedZone) {
+                    placedCount++;
+                    if (placedZone === item.type) {
+                        correctCount++;
+                        if (itemEl) {
+                            itemEl.style.borderColor = "var(--success)";
+                            itemEl.style.backgroundColor = "#dcfce7";
+                        }
+                    } else {
+                        errors.push(item);
+                        if (itemEl) {
+                            itemEl.style.borderColor = "var(--danger)";
+                            itemEl.style.backgroundColor = "#fee2e2";
+                        }
+                    }
+                }
+            });
+
+            if (placedCount === 0) {
+                showModal("🤔", "Henüz Madde Yerleştirmediniz!", "Lütfen aşağıdaki maddeleri katı, sıvı veya gaz bölümlerine sürükleyip bırakın veya dokunarak yerleştirin.");
+                playSound('warning');
+                return;
+            }
+
+            if (correctCount === ITEMS_DATA.length) {
+                // Tam başarı!
+                playSound('success');
+                showModal("🏆 🌟", "Muhteşem Başarı!", "Tebrikler Küçük Dedektif! 12 maddenin tamamını doğru odacıklara yerleştirdin. Maddelerin özelliklerini harika kavramışsın!");
+                triggerConfetti();
+            } else if (errors.length === 0 && placedCount < ITEMS_DATA.length) {
+                // Şu ana kadar yerleştirilenler doğru ama eksikler var
+                playSound('select');
+                showModal("👍", "Çok İyi Gidiyorsun!", `Şu ana kadar yerleştirdiğin ${placedCount} maddenin hepsi DOĞRU! Kalan ${ITEMS_DATA.length - placedCount} maddeyi de yerleştirip rekoru tamamla!`);
+            } else {
+                // Bazı yanlışlar var
+                playSound('warning');
+                const wrongNames = errors.map(i => i.name).slice(0, 3).join(", ");
+                showModal("🧐", "Bazı Maddeleri Tekrar Düşünelim", `Kırmızı çerçeveyle işaretlenen maddelerin (${wrongNames}...) akışkanlık veya yayılma özelliklerini tekrar inceleyip yerlerini değiştirebilirsiniz.`);
+            }
+        });
+
+        document.getElementById("btn-hint").addEventListener("click", () => {
+            playSound('select');
+            // Havuzda veya yanlış yerleştirilmiş ilk nesneyi bulup ipucu ver
+            let targetItem = null;
+
+            // Önce havuzdakilere bak
+            for (let item of ITEMS_DATA) {
+                if (!userPlacements[item.id]) {
+                    targetItem = item;
+                    break;
+                }
+            }
+
+            // Havuz boşsa yanlışlara bak
+            if (!targetItem) {
+                for (let item of ITEMS_DATA) {
+                    if (userPlacements[item.id] !== item.type) {
+                        targetItem = item;
+                        break;
+                    }
+                }
+            }
+
+            if (targetItem) {
+                showModal("💡 Öğretmen Notu", `${targetItem.emoji} ${targetItem.name}`, `${targetItem.hint}`);
+            } else {
+                showModal("✨ Harika!", "Tüm Maddeler Yerinde", "Tüm maddeler başarıyla yerleştirilmiş durumda, kontrol et butonuna basabilirsiniz!");
+            }
+        });
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+            playSound('select');
+            initApp();
+        });
+
+        function showModal(icon, title, desc) {
+            modalIcon.textContent = icon;
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            feedbackModal.classList.add("active");
+        }
+
+        modalCloseBtn.addEventListener("click", () => {
+            playSound('select');
+            feedbackModal.classList.remove("active");
+        });
+
+        feedbackModal.addEventListener("click", (e) => {
+            if (e.target === feedbackModal) {
+                feedbackModal.classList.remove("active");
+            }
+        });
+
+        function triggerConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#9333ea', '#06b6d4'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 4 + 3,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 10 - 5
+                });
+            }
+
+            let animationId;
+            let startTime = Date.now();
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                });
+
+                if (Date.now() - startTime < 3500) {
+                    animationId = requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    cancelAnimationFrame(animationId);
+                }
+            }
+            animate();
+        }
+
+        window.addEventListener("resize", () => {
+            const canvas = document.getElementById("confetti-canvas");
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            initApp();
+        });
+    </script>
+</body>
+</html>
